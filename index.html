@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles/index.css">
+  <title>DropDown</title>
+</head>
+<body>
+  <div class="dropdown">
+    <button class="dropdown-toggle">Menu</button>
+    <ul class="dropdown-menu">
+      <li><a href="#">Item 1</a></li>
+      <li><a href="#">Item 2</a></li>
+      <li><a href="#">Item 3</a></li>
+    </ul>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropdown-toggle">More</button>
+    <ul class="dropdown-menu">
+      <li><a href="#">Option A</a></li>
+      <li><a href="#">Option B</a></li>
+    </ul>
+  </div>
+
+
+
+
+  <script>
+
+  document.querySelectorAll('.dropdown').forEach(dropdown => {
+    const toggle = dropdown.querySelector('.dropdown-toggle');
+    const menu = dropdown.querySelector('.dropdown-menu');
+
+    // Show on click
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation()
+      menu.classList.add('visible');
+    });
+
+    
+    dropdown.addEventListener('mouseenter', () => {
+      menu.classList.add('visible');
+    });
+    dropdown.addEventListener('mouseleave', () => {
+      menu.classList.remove('visible');
+    });
+});
+
+  </script>
+</body>
+</html>
